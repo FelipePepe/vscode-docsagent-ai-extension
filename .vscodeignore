@@ -1,0 +1,23 @@
+.vscode/**
+.github/**
+src/**
+test/**
+out/**
+node_modules/**
+scripts/**
+.gitignore
+.vscodeignore
+esbuild.js
+tsconfig.json
+vitest.config.ts
+**/*.map
+**/*.ts
+
+# Dependency resolution is how the extension is built, not part of what
+# ships. These were landing inside the .vsix.
+pnpm-lock.yaml
+pnpm-workspace.yaml
+
+# Release artifacts, which must never end up inside a release artifact.
+*.vsix
+checksums.txt

@@ -1,0 +1,6 @@
+node_modules/
+dist/
+out/
+*.vsix
+checksums.txt
+.DS_Store

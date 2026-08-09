@@ -1,0 +1,164 @@
+{
+  "name": "docsagent",
+  "displayName": "DocsAgent",
+  "description": "Generate complete technical documentation from your repository: README, ADRs, C4 diagrams, changelog, and database schema.",
+  "version": "0.0.2",
+  "publisher": "felipepepe-ai-labs",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FelipePepe/vscode-docsagent-ai-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FelipePepe/vscode-docsagent-ai-extension/issues"
+  },
+  "homepage": "https://github.com/FelipePepe/vscode-docsagent-ai-extension#readme",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "documentation",
+    "adr",
+    "c4",
+    "changelog",
+    "database schema"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "docsagent.generateAll",
+        "title": "Generate All Documentation",
+        "category": "DocsAgent"
+      },
+      {
+        "command": "docsagent.generateOne",
+        "title": "Generate Single Document...",
+        "category": "DocsAgent"
+      },
+      {
+        "command": "docsagent.refresh",
+        "title": "Refresh Changed Sections",
+        "category": "DocsAgent"
+      },
+      {
+        "command": "docsagent.checkConsistency",
+        "title": "Check Docs Consistency",
+        "category": "DocsAgent"
+      },
+      {
+        "command": "docsagent.openPreview",
+        "title": "Open Preview",
+        "category": "DocsAgent"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "docsagent",
+          "title": "DocsAgent",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "docsagent": [
+        {
+          "id": "docsagent.docs",
+          "name": "Documents",
+          "contextualTitle": "DocsAgent"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "docsagent.generateAll",
+          "when": "view == docsagent.docs",
+          "group": "navigation@1"
+        },
+        {
+          "command": "docsagent.refresh",
+          "when": "view == docsagent.docs",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "DocsAgent",
+      "properties": {
+        "docsagent.outputDir": {
+          "type": "string",
+          "default": "docs",
+          "description": "Directory, relative to the workspace root, where generated documentation is written."
+        },
+        "docsagent.docTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "readme",
+              "architecture",
+              "c4",
+              "adr",
+              "changelog",
+              "technical",
+              "functional",
+              "database"
+            ]
+          },
+          "default": [
+            "readme",
+            "architecture",
+            "c4",
+            "adr",
+            "changelog",
+            "technical",
+            "functional",
+            "database"
+          ],
+          "description": "Which document types to generate."
+        },
+        "docsagent.model": {
+          "type": "string",
+          "default": "",
+          "description": "Preferred language model family (for example \"gpt-4o\" or \"claude-sonnet-4\"). Leave empty to use the first available model."
+        },
+        "docsagent.incremental": {
+          "type": "boolean",
+          "default": true,
+          "description": "Only regenerate documents whose input context changed since the last run."
+        },
+        "docsagent.oracle.packagesDir": {
+          "type": "string",
+          "default": "",
+          "description": "Directory holding Oracle PL/SQL package files, when they live outside the scanned workspace paths."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit && node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "tsc --noEmit && node esbuild.js --production",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "vscode:prepublish": "pnpm run package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.95.0",
+    "esbuild": "^0.28.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

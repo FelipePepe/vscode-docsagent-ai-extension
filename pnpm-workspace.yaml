@@ -1,0 +1,25 @@
+# A published version must be at least one week old before it can be installed.
+#
+# Malicious releases are typically found and pulled from the registry within
+# hours or days. Waiting out that window is what keeps a compromised version
+# from ever reaching this machine — including transitive dependencies, which
+# are where these attacks usually arrive.
+#
+# Expressed in minutes: 7 days x 24 h x 60 min. pnpm's own default is 1440
+# (24 hours), which is why this is set explicitly rather than left alone.
+minimumReleaseAge: 10080
+
+# Exempt a specific version only for something like a critical hotfix, and
+# remove the entry once the week has passed:
+#
+# minimumReleaseAgeExclude:
+#   - some-package@1.2.3
+
+# pnpm runs no install scripts unless they are named here, which is the point:
+# a postinstall is how a compromised package executes.
+#
+# esbuild is allowed because its install script is what fetches the native
+# binary for this platform — the package does nothing without it, and it is
+# the bundler this extension builds with. Nothing else needs one.
+allowBuilds:
+  esbuild: true
