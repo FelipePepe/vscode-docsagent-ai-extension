@@ -2,7 +2,7 @@
   "name": "docsagent",
   "displayName": "DocsAgent",
   "description": "Generate complete technical documentation from your repository: README, ADRs, C4 diagrams, changelog, and database schema.",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publisher": "felipepepe-ai-labs",
   "license": "MIT",
   "repository": {
