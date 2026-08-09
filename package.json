@@ -5,6 +5,14 @@
   "version": "0.0.1",
   "publisher": "felipepepe-ai-labs",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FelipePepe/vscode-docsagent-ai-extension.git"
+  },
+  "bugs": {
+    "url": "https://github.com/FelipePepe/vscode-docsagent-ai-extension/issues"
+  },
+  "homepage": "https://github.com/FelipePepe/vscode-docsagent-ai-extension#readme",
   "engines": {
     "vscode": "^1.95.0"
   },
