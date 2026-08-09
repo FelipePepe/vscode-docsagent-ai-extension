@@ -112,19 +112,23 @@ bottom that no model was involved.
 ## Development
 
 ```bash
-npm install
-npm run compile      # typecheck and bundle
-npm test             # 215 unit and integration tests
-npm run watch        # rebuild on change, then press F5
+pnpm install
+pnpm run compile     # typecheck and bundle
+pnpm test            # 231 unit and integration tests
+pnpm run watch       # rebuild on change, then press F5
 ```
+
+Use pnpm, never npm. `pnpm-workspace.yaml` holds a one-week `minimumReleaseAge`,
+so a version published in the last seven days will not install — that is the
+setting working, not a broken install.
 
 Press **F5** to open an Extension Development Host with the extension loaded.
 
 To try the collectors against a repository without launching the editor:
 
 ```bash
-npx vite-node -c scripts/vite.smoke.config.ts scripts/smoke.ts -- /path/to/repo
-npx vite-node -c scripts/vite.smoke.config.ts scripts/render.ts -- /path/to/repo database
+pnpm dlx vite-node -c scripts/vite.smoke.config.ts scripts/smoke.ts -- /path/to/repo
+pnpm dlx vite-node -c scripts/vite.smoke.config.ts scripts/render.ts -- /path/to/repo database
 ```
 
 ## Limits

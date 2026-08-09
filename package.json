@@ -141,7 +141,7 @@
     "package": "tsc --noEmit && node esbuild.js --production",
     "test": "vitest run",
     "test:watch": "vitest",
-    "vscode:prepublish": "npm run package"
+    "vscode:prepublish": "pnpm run package"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
